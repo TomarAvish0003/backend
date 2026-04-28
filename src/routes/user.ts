@@ -1,11 +1,11 @@
-import express from 'express';
+import express, { Router, Request, Response } from 'express';
 import { protect, AuthRequest } from '../middleware/auth';
 import User from '../models/User';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 // GET Profile - Ensures session persists on refresh
-router.get('/me', protect, async (req: AuthRequest, res) => {
+router.get('/me', protect, async (req: AuthRequest, res: Response) => {
     try {
         const user = await User.findById(req.user?.id).select('-password');
         if (!user) return res.status(404).json({ message: "User not found" });
@@ -16,7 +16,7 @@ router.get('/me', protect, async (req: AuthRequest, res) => {
 });
 
 // backend/routes/user.ts
-router.post('/sync-drill', protect, async (req: AuthRequest, res) => {
+router.post('/sync-drill', protect, async (req: AuthRequest, res: Response) => {
     const { charId, isCorrect, xpEarned } = req.body;
     const id = charId.toLowerCase(); // Standardize key
 

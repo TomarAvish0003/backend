@@ -1,12 +1,12 @@
-import express from 'express';
+import express, { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 // Register a new warrior
-router.post('/register', async (req, res) => {
+router.post('/register', async (req: Request, res: Response) => {
     const { email, username, password } = req.body;
     try {
         let user = await User.findOne({ email });
@@ -26,7 +26,7 @@ router.post('/register', async (req, res) => {
 });
 
 // Login
-router.post('/login', async (req, res) => {
+router.post('/login', async (req: Request, res: Response) => {
     const { email, password } = req.body;
     try {
         const user = await User.findOne({ email });
